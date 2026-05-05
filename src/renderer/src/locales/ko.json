@@ -1,0 +1,108 @@
+{
+  "app": {
+    "title": "알람",
+    "version": "버전"
+  },
+  "alarm": {
+    "new": "새 알람",
+    "add": "알람 추가",
+    "edit": "알람 편집",
+    "name": "알람 이름",
+    "namePlaceholder": "예: 아침 기상",
+    "enabled": "활성",
+    "disabled": "비활성",
+    "nextFire": "다음 실행",
+    "noAlarms": "알람이 없습니다",
+    "noAlarmsDesc": "첫 번째 알람을 추가해 보세요",
+    "expired": "만료됨",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "duplicate": "복제",
+    "skipNext": "다음 회차 건너뛰기",
+    "search": "알람 검색...",
+    "confirmDelete": "이 알람을 삭제하시겠습니까?"
+  },
+  "schedule": {
+    "type": "반복 유형",
+    "once": "한 번",
+    "daily": "매일",
+    "weekly": "매주",
+    "monthly": "매월",
+    "cron": "고급 (Cron)",
+    "date": "날짜",
+    "time": "시간",
+    "weekdays": "요일 선택",
+    "dayOfMonth": "매월 며칠",
+    "cronExpr": "Cron 표현식",
+    "cronPreview": "미리보기",
+    "cronInvalid": "유효하지 않은 Cron 표현식",
+    "days": {
+      "0": "일",
+      "1": "월",
+      "2": "화",
+      "3": "수",
+      "4": "목",
+      "5": "금",
+      "6": "토"
+    }
+  },
+  "audio": {
+    "title": "오디오",
+    "file": "오디오 파일",
+    "pick": "파일 선택",
+    "noFile": "파일 선택 안 됨",
+    "preview": "미리 듣기",
+    "repeat": "반복 횟수",
+    "repeatOnce": "1회",
+    "repeat3": "3회",
+    "repeat5": "5회",
+    "repeat10": "10회",
+    "repeatInfinite": "무한",
+    "volume": "볼륨",
+    "fadeIn": "페이드인 (5초)"
+  },
+  "dnd": {
+    "title": "방해 금지",
+    "active": "방해 금지 모드 활성",
+    "resume": "해제",
+    "remaining": "{{minutes}}분 {{seconds}}초 남음",
+    "snoozeAll": "전체 일시정지",
+    "min15": "15분",
+    "min30": "30분",
+    "hour1": "1시간",
+    "hour2": "2시간",
+    "custom": "직접 입력"
+  },
+  "firing": {
+    "ringing": "알람이 울리고 있습니다",
+    "stop": "중지",
+    "snooze5": "5분 후 알림",
+    "snooze10": "10분 후 알림"
+  },
+  "settings": {
+    "title": "설정",
+    "language": "언어",
+    "theme": "테마",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "시스템",
+    "autoStart": "Windows 시작 시 자동 실행",
+    "startMinimized": "시작 시 트레이로 최소화",
+    "defaultSnooze": "기본 스누즈 시간 (분)",
+    "backup": "백업",
+    "export": "알람 내보내기",
+    "import": "알람 가져오기",
+    "importSuccess": "{{count}}개 알람을 가져왔습니다.",
+    "importError": "가져오기 실패: 파일 형식을 확인하세요.",
+    "about": "정보",
+    "version": "버전 {{version}}"
+  },
+  "tray": {
+    "open": "창 열기",
+    "addAlarm": "새 알람 추가",
+    "dnd": "방해 금지",
+    "pauseAll": "전체 일시정지...",
+    "quit": "종료"
+  }
+}

@@ -1,0 +1,103 @@
+import { app, BrowserWindow, shell, nativeTheme } from 'electron'
+import { join } from 'path'
+import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { registerIpcHandlers, setMainWindow } from './ipc'
+import { createTray } from './tray'
+import { rescheduleAll, initPowerMonitor } from './scheduler'
+import { getSettings, setSettings } from './store'
+import { isHiddenLaunch } from './autoStart'
+
+function createWindow(): BrowserWindow {
+  const settings = getSettings()
+
+  const win = new BrowserWindow({
+    width: 720,
+    height: 800,
+    minWidth: 480,
+    minHeight: 640,
+    show: false,
+    frame: true,
+    titleBarStyle: 'default',
+    // Windows 11 Mica 효과
+    ...(process.platform === 'win32'
+      ? { backgroundMaterial: 'mica' as 'mica', transparent: false }
+      : {}),
+    backgroundColor: '#00000000',
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js'),
+      sandbox: false,
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  })
+
+  // 시스템 테마 초기 적용
+  if (settings.theme === 'dark') nativeTheme.themeSource = 'dark'
+  else if (settings.theme === 'light') nativeTheme.themeSource = 'light'
+  else nativeTheme.themeSource = 'system'
+
+  win.on('ready-to-show', () => {
+    // 자동 시작(hidden) 또는 startMinimized 설정이면 창 숨김
+    if (!isHiddenLaunch() && !settings.startMinimized) {
+      win.show()
+    }
+  })
+
+  // 창 닫기 버튼 → 종료 대신 트레이로 숨김
+  win.on('close', (e) => {
+    if (!(app as unknown as { isQuitting?: boolean }).isQuitting) {
+      e.preventDefault()
+      win.hide()
+    }
+  })
+
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    shell.openExternal(url)
+    return { action: 'deny' }
+  })
+
+  if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
+    win.loadURL(process.env['ELECTRON_RENDERER_URL'])
+  } else {
+    win.loadFile(join(__dirname, '../renderer/index.html'))
+  }
+
+  return win
+}
+
+app.whenReady().then(() => {
+  electronApp.setAppUserModelId('com.mnc.alarm')
+
+  app.on('browser-window-created', (_, window) => {
+    optimizer.watchWindowShortcuts(window)
+  })
+
+  const win = createWindow()
+  setMainWindow(win)
+
+  registerIpcHandlers()
+  createTray(win)
+  rescheduleAll(win)
+  initPowerMonitor(win)
+
+  // 첫 실행 시 창 표시 (자동시작 여부 안내)
+  const settings = getSettings()
+  if (settings.firstLaunch) {
+    win.show()
+    win.focus()
+    setSettings({ ...settings, firstLaunch: false })
+  }
+
+  app.on('activate', () => {
+    win.show()
+    win.focus()
+  })
+})
+
+app.on('window-all-closed', () => {
+  // 트레이 앱이므로 모든 창이 닫혀도 종료하지 않음
+})
+
+app.on('before-quit', () => {
+  ;(app as unknown as { isQuitting?: boolean }).isQuitting = true
+})

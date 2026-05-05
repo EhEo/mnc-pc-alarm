@@ -1,0 +1,108 @@
+{
+  "app": {
+    "title": "Alarm",
+    "version": "Version"
+  },
+  "alarm": {
+    "new": "New Alarm",
+    "add": "Add Alarm",
+    "edit": "Edit Alarm",
+    "name": "Alarm Name",
+    "namePlaceholder": "e.g., Morning Wake-up",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "nextFire": "Next trigger",
+    "noAlarms": "No alarms",
+    "noAlarmsDesc": "Add your first alarm",
+    "expired": "Expired",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "skipNext": "Skip Next Occurrence",
+    "search": "Search alarms...",
+    "confirmDelete": "Delete this alarm?"
+  },
+  "schedule": {
+    "type": "Repeat Type",
+    "once": "Once",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "cron": "Advanced (Cron)",
+    "date": "Date",
+    "time": "Time",
+    "weekdays": "Select Days",
+    "dayOfMonth": "Day of Month",
+    "cronExpr": "Cron Expression",
+    "cronPreview": "Preview",
+    "cronInvalid": "Invalid Cron Expression",
+    "days": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    }
+  },
+  "audio": {
+    "title": "Audio",
+    "file": "Audio File",
+    "pick": "Choose File",
+    "noFile": "No file selected",
+    "preview": "Preview",
+    "repeat": "Repeat Count",
+    "repeatOnce": "Once",
+    "repeat3": "3 times",
+    "repeat5": "5 times",
+    "repeat10": "10 times",
+    "repeatInfinite": "Infinite",
+    "volume": "Volume",
+    "fadeIn": "Fade-in (5s)"
+  },
+  "dnd": {
+    "title": "Do Not Disturb",
+    "active": "Do Not Disturb is active",
+    "resume": "Resume",
+    "remaining": "{{minutes}}m {{seconds}}s remaining",
+    "snoozeAll": "Pause All",
+    "min15": "15 minutes",
+    "min30": "30 minutes",
+    "hour1": "1 hour",
+    "hour2": "2 hours",
+    "custom": "Custom"
+  },
+  "firing": {
+    "ringing": "Alarm is ringing",
+    "stop": "Stop",
+    "snooze5": "Snooze 5 min",
+    "snooze10": "Snooze 10 min"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "autoStart": "Start with Windows",
+    "startMinimized": "Start minimized to tray",
+    "defaultSnooze": "Default Snooze Duration (min)",
+    "backup": "Backup",
+    "export": "Export Alarms",
+    "import": "Import Alarms",
+    "importSuccess": "Imported {{count}} alarm(s).",
+    "importError": "Import failed: check file format.",
+    "about": "About",
+    "version": "Version {{version}}"
+  },
+  "tray": {
+    "open": "Open Window",
+    "addAlarm": "Add New Alarm",
+    "dnd": "Do Not Disturb",
+    "pauseAll": "Pause All...",
+    "quit": "Quit"
+  }
+}
