@@ -17,7 +17,9 @@ const api: ElectronApi = {
     update: (partial) => ipcRenderer.invoke('settings:update', partial)
   },
   audio: {
-    pickFile: () => ipcRenderer.invoke('audio:pickFile')
+    pickFile: () => ipcRenderer.invoke('audio:pickFile'),
+    getBuiltins: () => ipcRenderer.invoke('audio:getBuiltins'),
+    resolveBuiltinPath: (builtinId: string) => ipcRenderer.invoke('audio:resolveBuiltinPath', builtinId)
   },
   system: {
     setAutoStart: (enabled) => ipcRenderer.invoke('system:setAutoStart', enabled),

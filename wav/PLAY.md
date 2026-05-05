@@ -1,0 +1,7 @@
+VMEVMSG1. WAV  종소리
+
+VMEVMSG2. WAV 멜로디
+
+VMEVMSG3. WAV 아침운동
+
+VMEVMSG4. WAV 공지음원

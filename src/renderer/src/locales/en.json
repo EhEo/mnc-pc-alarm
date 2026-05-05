@@ -50,8 +50,10 @@
   "audio": {
     "title": "Audio",
     "file": "Audio File",
+    "source": "Select Sound",
     "pick": "Choose File",
     "noFile": "No file selected",
+    "customFile": "Custom file...",
     "preview": "Preview",
     "repeat": "Repeat Count",
     "repeatOnce": "Once",
@@ -60,7 +62,8 @@
     "repeat10": "10 times",
     "repeatInfinite": "Infinite",
     "volume": "Volume",
-    "fadeIn": "Fade-in (5s)"
+    "fadeIn": "Fade-in",
+    "fadeInDesc": "Gradually increase volume when alarm starts"
   },
   "dnd": {
     "title": "Do Not Disturb",

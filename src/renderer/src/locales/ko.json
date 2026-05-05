@@ -50,8 +50,10 @@
   "audio": {
     "title": "오디오",
     "file": "오디오 파일",
+    "source": "음원 선택",
     "pick": "파일 선택",
     "noFile": "파일 선택 안 됨",
+    "customFile": "사용자 지정 파일...",
     "preview": "미리 듣기",
     "repeat": "반복 횟수",
     "repeatOnce": "1회",
@@ -60,7 +62,8 @@
     "repeat10": "10회",
     "repeatInfinite": "무한",
     "volume": "볼륨",
-    "fadeIn": "페이드인 (5초)"
+    "fadeIn": "페이드인",
+    "fadeInDesc": "알람 시작 시 서서히 볼륨을 높입니다"
   },
   "dnd": {
     "title": "방해 금지",

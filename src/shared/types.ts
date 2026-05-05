@@ -51,8 +51,17 @@ export interface IpcSettingsApi {
   update: (partial: Partial<Settings>) => Promise<Settings>
 }
 
+export interface BuiltinAudio {
+  id: string      // 'builtin://VMEVMSG1.WAV' 형태
+  filename: string
+  labelKo: string
+  labelEn: string
+}
+
 export interface IpcAudioApi {
   pickFile: () => Promise<string | null>
+  getBuiltins: () => Promise<BuiltinAudio[]>
+  resolveBuiltinPath: (builtinId: string) => Promise<string>
 }
 
 export interface IpcSystemApi {

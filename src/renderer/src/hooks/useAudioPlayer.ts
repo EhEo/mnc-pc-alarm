@@ -26,8 +26,21 @@ export function useAudioPlayer(): UseAudioPlayerReturn {
     audioConfigRef.current = null
   }, [])
 
-  const playOnce = useCallback((audio: AlarmAudio, onEnd: () => void) => {
-    const el = new Audio(`file://${audio.filePath}`)
+  const resolveFileUrl = useCallback(async (filePath: string): Promise<string> => {
+    if (filePath.startsWith('builtin://')) {
+      const absPath = await window.api.audio.resolveBuiltinPath(filePath)
+      // main 프로세스가 절대경로를 반환 — file:// URL로 변환
+      const normalized = absPath.replace(/\\/g, '/')
+      return normalized.startsWith('/') ? `file://${normalized}` : `file:///${normalized}`
+    }
+    // 사용자 지정 파일: 기존 방식 유지
+    const normalized = filePath.replace(/\\/g, '/')
+    return normalized.startsWith('/') ? `file://${normalized}` : `file:///${normalized}`
+  }, [])
+
+  const playOnce = useCallback(async (audio: AlarmAudio, onEnd: () => void) => {
+    const fileUrl = await resolveFileUrl(audio.filePath)
+    const el = new Audio(fileUrl)
     el.volume = audio.fadeIn ? 0 : audio.volume / 100
     audioRef.current = el
 
@@ -49,7 +62,7 @@ export function useAudioPlayer(): UseAudioPlayerReturn {
     el.onended = onEnd
     el.onerror = onEnd
     el.play().catch(onEnd)
-  }, [])
+  }, [resolveFileUrl])
 
   const play = useCallback(
     (audio: AlarmAudio) => {

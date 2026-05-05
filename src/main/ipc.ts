@@ -1,11 +1,26 @@
-import { ipcMain, dialog, nativeTheme } from 'electron'
+import { ipcMain, dialog, nativeTheme, app } from 'electron'
 import { randomUUID } from 'crypto'
+import { join } from 'path'
 import dayjs from 'dayjs'
-import { Alarm, Settings } from '@shared/types'
+import { is } from '@electron-toolkit/utils'
+import { Alarm, Settings, BuiltinAudio } from '@shared/types'
 import { getAlarms, setAlarms, getSettings, setSettings } from './store'
 import { scheduleAlarm, cancelAlarm } from './scheduler'
 import { setAutoStart } from './autoStart'
 import type { BrowserWindow } from 'electron'
+
+const BUILTIN_AUDIOS: BuiltinAudio[] = [
+  { id: 'builtin://VMEVMSG1.WAV', filename: 'VMEVMSG1.WAV', labelKo: '종소리', labelEn: 'Bell' },
+  { id: 'builtin://VMEVMSG2.WAV', filename: 'VMEVMSG2.WAV', labelKo: '멜로디', labelEn: 'Melody' },
+  { id: 'builtin://VMEVMSG3.WAV', filename: 'VMEVMSG3.WAV', labelKo: '아침운동', labelEn: 'Morning Exercise' },
+  { id: 'builtin://VMEVMSG4.WAV', filename: 'VMEVMSG4.WAV', labelKo: '공지음원', labelEn: 'Announcement' },
+]
+
+function getWavDir(): string {
+  return is.dev
+    ? join(app.getAppPath(), 'wav')
+    : join(process.resourcesPath, 'wav')
+}
 
 let mainWindow: BrowserWindow | null = null
 
@@ -90,6 +105,14 @@ export function registerIpcHandlers(): void {
   })
 
   // ── Audio ────────────────────────────────────────────────
+  ipcMain.handle('audio:getBuiltins', () => BUILTIN_AUDIOS)
+
+  ipcMain.handle('audio:resolveBuiltinPath', (_: Electron.IpcMainInvokeEvent, builtinId: string) => {
+    const audio = BUILTIN_AUDIOS.find((a) => a.id === builtinId)
+    if (!audio) throw new Error(`Unknown builtin: ${builtinId}`)
+    return join(getWavDir(), audio.filename)
+  })
+
   ipcMain.handle('audio:pickFile', async () => {
     const result = await dialog.showOpenDialog({
       title: '오디오 파일 선택',

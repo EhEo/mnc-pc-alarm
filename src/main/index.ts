@@ -27,7 +27,10 @@ function createWindow(): BrowserWindow {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      // dev 모드에서는 localhost에서 file:// 오디오 로드가 막히므로 webSecurity 해제
+      // 프로덕션에서는 file:// 로딩이므로 이 설정 불필요
+      webSecurity: !is.dev
     }
   })
 
@@ -37,7 +40,12 @@ function createWindow(): BrowserWindow {
   else nativeTheme.themeSource = 'system'
 
   win.on('ready-to-show', () => {
-    // 자동 시작(hidden) 또는 startMinimized 설정이면 창 숨김
+    // 개발 모드에서는 항상 창 표시
+    if (is.dev) {
+      win.show()
+      return
+    }
+    // 자동 시작(--hidden)이 아니고, 최소화 설정도 아닐 때만 표시
     if (!isHiddenLaunch() && !settings.startMinimized) {
       win.show()
     }
@@ -80,13 +88,15 @@ app.whenReady().then(() => {
   rescheduleAll(win)
   initPowerMonitor(win)
 
-  // 첫 실행 시 창 표시 (자동시작 여부 안내)
-  const settings = getSettings()
-  if (settings.firstLaunch) {
-    win.show()
-    win.focus()
-    setSettings({ ...settings, firstLaunch: false })
-  }
+  // 첫 실행 시 창 표시 — ready-to-show 이후 실행되도록 once로 등록
+  win.once('ready-to-show', () => {
+    const settings = getSettings()
+    if (settings.firstLaunch) {
+      win.show()
+      win.focus()
+      setSettings({ ...settings, firstLaunch: false })
+    }
+  })
 
   app.on('activate', () => {
     win.show()
