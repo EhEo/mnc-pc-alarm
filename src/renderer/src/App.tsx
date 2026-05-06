@@ -70,7 +70,7 @@ export default function App() {
   const currentFiring = firingQueue[0]
 
   return (
-    <div className="flex flex-col h-screen bg-transparent">
+    <div className="flex flex-col h-screen bg-white dark:bg-transparent">
       {/* DND 배너 */}
       <AnimatePresence>
         {(settings?.doNotDisturb || settings?.snoozeUntil) && <DndBanner />}

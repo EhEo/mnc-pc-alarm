@@ -1,0 +1,253 @@
+{
+  "alarms": [
+    {
+      "name": "아침체조",
+      "schedule": {
+        "type": "daily",
+        "time": "08:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG3.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "df2213b9-fa60-40c8-89e4-50a11930fc6d",
+      "createdAt": "2026-05-05T06:00:02.670Z"
+    },
+    {
+      "name": "오전휴식시작",
+      "schedule": {
+        "type": "daily",
+        "time": "10:00",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "bbf60122-4201-4a4b-ac4f-77bf87404108",
+      "createdAt": "2026-05-05T05:58:02.981Z"
+    },
+    {
+      "name": "오전휴식종료",
+      "schedule": {
+        "type": "daily",
+        "time": "10:10"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "5a4c43cf-7913-4157-a8a7-8560ddb2ef1e",
+      "createdAt": "2026-05-05T05:58:34.497Z"
+    },
+    {
+      "name": "점심1차 종료",
+      "schedule": {
+        "type": "daily",
+        "time": "12:30"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "3f67e59d-dbfd-4d45-87f7-c40fbf354ec4",
+      "createdAt": "2026-05-05T06:02:40.548Z"
+    },
+    {
+      "name": "점심시간종료",
+      "schedule": {
+        "type": "daily",
+        "time": "13:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "26fc87cb-b730-4501-808d-0295beeb3735",
+      "createdAt": "2026-05-05T06:00:58.572Z"
+    },
+    {
+      "name": "오후휴식시작",
+      "schedule": {
+        "type": "daily",
+        "time": "15:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "57932bd5-c5e4-404b-95eb-e0e160d34937",
+      "createdAt": "2026-05-05T09:20:29.002Z"
+    },
+    {
+      "name": "오후휴식종료",
+      "schedule": {
+        "type": "daily",
+        "time": "15:15"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "cd7e1064-c12c-4c87-9115-507ffa211cd9",
+      "createdAt": "2026-05-05T06:01:54.457Z"
+    },
+    {
+      "name": "업무종료",
+      "schedule": {
+        "type": "daily",
+        "time": "17:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "861e28fc-a61f-4902-b710-303ce7fcdd72",
+      "createdAt": "2026-05-05T06:03:19.030Z"
+    },
+    {
+      "name": "잔업완료",
+      "schedule": {
+        "type": "daily",
+        "time": "20:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "b91432ef-5d2c-48ef-99a8-0c90ddcc29f8",
+      "createdAt": "2026-05-05T09:23:44.763Z"
+    },
+    {
+      "name": "야간식사종료",
+      "schedule": {
+        "type": "daily",
+        "time": "00:30"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "88c466b8-577a-4e2c-b0ee-64a5d39328db",
+      "createdAt": "2026-05-05T09:25:28.826Z"
+    },
+    {
+      "name": "야간식사종료2",
+      "schedule": {
+        "type": "daily",
+        "time": "01:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "097122d0-546f-425f-8b98-16b1d97e6eeb",
+      "createdAt": "2026-05-05T09:25:48.040Z"
+    },
+    {
+      "name": "야간식사종료3",
+      "schedule": {
+        "type": "daily",
+        "time": "01:30"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "e19d804a-3f78-4ffc-a7dd-c831980e62d7",
+      "createdAt": "2026-05-05T09:26:04.219Z"
+    },
+    {
+      "name": "야간휴식시작",
+      "schedule": {
+        "type": "daily",
+        "time": "22:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "660f4bac-e005-4b39-ad24-9251d2ecab52",
+      "createdAt": "2026-05-05T09:26:39.026Z"
+    },
+    {
+      "name": "야간휴식종료",
+      "schedule": {
+        "type": "daily",
+        "time": "22:20"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG4.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "e57d44b0-b825-4a2d-8536-730597d8ce1d",
+      "createdAt": "2026-05-05T09:26:54.972Z"
+    },
+    {
+      "name": "야간휴식시작",
+      "schedule": {
+        "type": "daily",
+        "time": "03:00"
+      },
+      "audio": {
+        "filePath": "builtin://VMEVMSG2.WAV",
+        "repeatCount": 1,
+        "volume": 80,
+        "fadeIn": false
+      },
+      "enabled": true,
+      "id": "a0854900-5176-4229-b709-b0ca869d79b6",
+      "createdAt": "2026-05-05T09:27:27.448Z"
+    }
+  ]
+}

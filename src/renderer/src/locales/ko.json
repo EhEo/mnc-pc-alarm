@@ -107,5 +107,15 @@
     "dnd": "방해 금지",
     "pauseAll": "전체 일시정지...",
     "quit": "종료"
+  },
+  "timePicker": {
+    "title": "시간 선택",
+    "am": "오전",
+    "pm": "오후",
+    "minute": "분",
+    "cancel": "취소",
+    "confirm": "선택",
+    "displayFormat": "{{ampm}} {{time}}",
+    "ariaLabel": "시간 선택"
   }
 }

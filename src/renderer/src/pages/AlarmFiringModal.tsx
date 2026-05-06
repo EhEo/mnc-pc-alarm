@@ -20,7 +20,11 @@ export default function AlarmFiringModal({ alarm, onDismiss }: Props) {
 
   useEffect(() => {
     if (alarm.audio.filePath) {
-      player.play(alarm.audio)
+      // 재생 완료 시 모달 자동 닫기 (무한 반복은 onComplete가 호출되지 않음)
+      player.play(alarm.audio, () => {
+        dequeueFiring()
+        onDismiss()
+      })
     }
     return () => player.stop()
   }, [alarm.id])

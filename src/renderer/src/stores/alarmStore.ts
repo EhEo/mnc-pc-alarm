@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { Alarm } from '@shared/types'
 
-interface AlarmStore {
+export interface AlarmStore {
   alarms: Alarm[]
   firingQueue: Alarm[]   // 동시 발화 큐
   isLoading: boolean
@@ -11,6 +11,7 @@ interface AlarmStore {
   removeAlarm: (id: string) => Promise<void>
   toggleAlarm: (id: string, enabled: boolean) => Promise<void>
   skipNext: (id: string) => Promise<void>
+  reorderAlarms: (orderedIds: string[]) => Promise<void>
   enqueueFiring: (alarm: Alarm) => void
   dequeueFiring: () => void
 }
@@ -49,6 +50,11 @@ export const useAlarmStore = create<AlarmStore>((set) => ({
   skipNext: async (id) => {
     const updated = await window.api.alarms.skipNext(id)
     set((s) => ({ alarms: s.alarms.map((a) => (a.id === id ? updated : a)) }))
+  },
+
+  reorderAlarms: async (orderedIds) => {
+    const reordered = await window.api.alarms.reorder(orderedIds)
+    set({ alarms: reordered })
   },
 
   enqueueFiring: (alarm) => {

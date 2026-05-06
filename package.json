@@ -6,14 +6,17 @@
   "author": "MNC",
   "homepage": "./",
   "scripts": {
-    "dev": "electron-vite dev",
+    "dev": "node scripts/dev.js",
     "build": "electron-vite build",
     "dist": "npm run build && electron-builder",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run"
   },
   "dependencies": {
-    "@electron-toolkit/utils": "^4.0.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@electron-toolkit/utils": "^3.0.0",
     "@fluentui/react-components": "^9.54.0",
     "cronstrue": "^2.50.0",
     "dayjs": "^1.11.13",
@@ -30,9 +33,35 @@
   "build": {
     "appId": "com.mnc.alarm",
     "productName": "MNC Alarm",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
     "extraResources": [
-      { "from": "wav", "to": "wav", "filter": ["**/*.WAV", "**/*.wav"] }
-    ]
+      {
+        "from": "wav",
+        "to": "wav",
+        "filter": [
+          "**/*.WAV",
+          "**/*.wav"
+        ]
+      },
+      {
+        "from": "resources/seed-data.json",
+        "to": "seed-data.json"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "resources/icon.png"
+    },
+    "portable": {
+      "artifactName": "MNC-Alarm-Portable-${version}.${ext}"
+    }
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config-prettier": "^2.0.0",
@@ -44,7 +73,8 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
-    "electron": "^33.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
     "electron-vite": "^2.3.0",
     "postcss": "^8.4.49",

@@ -42,6 +42,7 @@ export interface IpcAlarmApi {
   remove: (id: string) => Promise<void>
   toggle: (id: string, enabled: boolean) => Promise<Alarm>
   skipNext: (id: string) => Promise<Alarm>
+  reorder: (orderedIds: string[]) => Promise<Alarm[]>
   export: () => Promise<string>
   import: (json: string) => Promise<Alarm[]>
 }

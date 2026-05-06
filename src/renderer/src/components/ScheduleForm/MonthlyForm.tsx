@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlarmSchedule } from '@shared/types'
+import TimePicker from '../TimePicker'
 
 interface Props {
   schedule: AlarmSchedule
@@ -23,13 +24,11 @@ export default function MonthlyForm({ schedule, onChange }: Props) {
         className="fluent-input w-24"
       />
       <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('schedule.time')}</label>
-      <input
-        type="time"
+      <TimePicker
         value={schedule.time ?? '07:00'}
-        onChange={(e) =>
-          onChange({ ...schedule, type: 'monthly', time: e.target.value, dayOfMonth: schedule.dayOfMonth ?? 1 })
+        onChange={(time) =>
+          onChange({ ...schedule, type: 'monthly', time, dayOfMonth: schedule.dayOfMonth ?? 1 })
         }
-        className="fluent-input"
       />
     </div>
   )

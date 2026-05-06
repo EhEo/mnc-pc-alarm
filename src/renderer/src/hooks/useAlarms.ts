@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { useAlarmStore } from '../stores/alarmStore'
 
-export function useAlarms(): ReturnType<typeof useAlarmStore> {
+export function useAlarms() {
   const store = useAlarmStore()
+  const { fetchAlarms } = store
 
   useEffect(() => {
-    store.fetchAlarms()
-  }, [])
+    fetchAlarms()
+  }, [fetchAlarms])
 
   return store
 }

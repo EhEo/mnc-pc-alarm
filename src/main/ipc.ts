@@ -81,6 +81,14 @@ export function registerIpcHandlers(): void {
     return alarms[idx]
   })
 
+  ipcMain.handle('alarms:reorder', (_, orderedIds: string[]) => {
+    const alarms = getAlarms()
+    const map = new Map(alarms.map((a) => [a.id, a]))
+    const reordered = orderedIds.map((id) => map.get(id)).filter(Boolean) as Alarm[]
+    setAlarms(reordered)
+    return reordered
+  })
+
   ipcMain.handle('alarms:export', () => {
     return JSON.stringify({ alarms: getAlarms(), exportedAt: new Date().toISOString() }, null, 2)
   })
@@ -101,6 +109,11 @@ export function registerIpcHandlers(): void {
   ipcMain.handle('settings:update', (_, partial: Partial<Settings>) => {
     const updated = { ...getSettings(), ...partial }
     setSettings(updated)
+    if (partial.theme) {
+      if (partial.theme === 'dark') nativeTheme.themeSource = 'dark'
+      else if (partial.theme === 'light') nativeTheme.themeSource = 'light'
+      else nativeTheme.themeSource = 'system'
+    }
     return updated
   })
 

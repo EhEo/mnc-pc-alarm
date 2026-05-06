@@ -9,6 +9,7 @@ const api: ElectronApi = {
     remove: (id) => ipcRenderer.invoke('alarms:remove', id),
     toggle: (id, enabled) => ipcRenderer.invoke('alarms:toggle', id, enabled),
     skipNext: (id) => ipcRenderer.invoke('alarms:skipNext', id),
+    reorder: (orderedIds) => ipcRenderer.invoke('alarms:reorder', orderedIds),
     export: () => ipcRenderer.invoke('alarms:export'),
     import: (json) => ipcRenderer.invoke('alarms:import', json)
   },

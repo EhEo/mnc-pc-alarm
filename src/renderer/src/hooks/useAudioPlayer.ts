@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect } from 'react'
 import { AlarmAudio } from '@shared/types'
 
 interface UseAudioPlayerReturn {
-  play: (audio: AlarmAudio) => void
+  play: (audio: AlarmAudio, onComplete?: () => void) => void
   stop: () => void
 }
 
@@ -65,7 +65,7 @@ export function useAudioPlayer(): UseAudioPlayerReturn {
   }, [resolveFileUrl])
 
   const play = useCallback(
-    (audio: AlarmAudio) => {
+    (audio: AlarmAudio, onComplete?: () => void) => {
       stop()
       audioConfigRef.current = audio
       playCountRef.current = 0
@@ -83,6 +83,8 @@ export function useAudioPlayer(): UseAudioPlayerReturn {
           playOnce(cfg, handleEnd)
         } else {
           stop()
+          // 무한 반복이 아닌 경우에만 호출됨 (자연 종료)
+          onComplete?.()
         }
       }
 

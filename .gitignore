@@ -1,6 +1,10 @@
 node_modules
 dist
 out
+release
 .env
 *.log
 *.tsbuildinfo
+*.exe
+.claude/
+electron.vite.config.*.mjs

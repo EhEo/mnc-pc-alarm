@@ -11,13 +11,14 @@ function createWindow(): BrowserWindow {
   const settings = getSettings()
 
   const win = new BrowserWindow({
-    width: 720,
-    height: 800,
+    width: 680,
+    height: 960,
     minWidth: 480,
-    minHeight: 640,
+    minHeight: 720,
     show: false,
     frame: true,
     titleBarStyle: 'default',
+    icon: join(__dirname, '../../resources/icon.png'),
     // Windows 11 Mica 효과
     ...(process.platform === 'win32'
       ? { backgroundMaterial: 'mica' as 'mica', transparent: false }

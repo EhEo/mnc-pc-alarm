@@ -107,5 +107,15 @@
     "dnd": "Do Not Disturb",
     "pauseAll": "Pause All...",
     "quit": "Quit"
+  },
+  "timePicker": {
+    "title": "Select Time",
+    "am": "AM",
+    "pm": "PM",
+    "minute": "Minute",
+    "cancel": "Cancel",
+    "confirm": "OK",
+    "displayFormat": "{{time}} {{ampm}}",
+    "ariaLabel": "Select time"
   }
 }

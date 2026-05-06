@@ -1,11 +1,91 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
+import ReactDOM from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { ChevronDown } from 'lucide-react'
 import { AlarmAudio, BuiltinAudio } from '@shared/types'
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 
 interface Props {
   audio: AlarmAudio
   onChange: (audio: AlarmAudio) => void
+}
+
+interface DropdownOption {
+  value: string
+  label: string
+}
+
+/** 다크모드를 올바르게 지원하는 커스텀 드롭다운 */
+function CustomSelect({
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  value: string
+  options: DropdownOption[]
+  onChange: (v: string) => void
+  className?: string
+}) {
+  const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState({ top: 0, left: 0, width: 0 })
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  const selected = options.find((o) => o.value === value)
+
+  const openDropdown = () => {
+    if (triggerRef.current) {
+      const r = triggerRef.current.getBoundingClientRect()
+      setPos({ top: r.bottom + 4, left: r.left, width: r.width })
+    }
+    setOpen(true)
+  }
+
+  const select = (v: string) => {
+    onChange(v)
+    setOpen(false)
+  }
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={openDropdown}
+        className={`flex items-center justify-between gap-2 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/40 ${className ?? ''}`}
+      >
+        <span className="truncate">{selected?.label ?? value}</span>
+        <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
+      </button>
+
+      {open && ReactDOM.createPortal(
+        <>
+          <div className="fixed inset-0 z-[9998]" onClick={() => setOpen(false)} />
+          <ul
+            className="fixed z-[9999] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl py-1 overflow-y-auto"
+            style={{ top: pos.top, left: pos.left, width: pos.width, maxHeight: 240 }}
+          >
+            {options.map((opt) => (
+              <li key={opt.value}>
+                <button
+                  type="button"
+                  onClick={() => select(opt.value)}
+                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
+                    opt.value === value
+                      ? 'text-accent font-semibold bg-accent/10 dark:bg-accent/20'
+                      : 'text-gray-800 dark:text-gray-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>,
+        document.body
+      )}
+    </>
+  )
 }
 
 const REPEAT_OPTIONS: Array<{ label: string; value: number | 'infinite' }> = [
@@ -65,6 +145,24 @@ export default function AudioPicker({ audio, onChange }: Props) {
   const selectedValue = isCustom ? CUSTOM_ID : (audio.filePath || '')
   const customFileName = isCustom ? audio.filePath.split(/[\\/]/).pop() : null
 
+  // 음원 드롭다운 옵션
+  const audioOptions: DropdownOption[] = [
+    ...builtins.map((b) => ({
+      value: b.id,
+      label: i18n.language === 'ko' ? b.labelKo : b.labelEn,
+    })),
+    {
+      value: CUSTOM_ID,
+      label: isCustom && customFileName ? customFileName : t('audio.customFile'),
+    },
+  ]
+
+  // 반복 횟수 드롭다운 옵션
+  const repeatOptions: DropdownOption[] = REPEAT_OPTIONS.map((opt) => ({
+    value: String(opt.value),
+    label: t(opt.label),
+  }))
+
   function handleSourceChange(value: string) {
     if (value === CUSTOM_ID) {
       window.api.audio.pickFile().then((path) => {
@@ -98,8 +196,7 @@ export default function AudioPicker({ audio, onChange }: Props) {
   return (
     <div className="flex flex-col gap-5 mt-2">
 
-      {/* ── 음원 선택 + 재생 버튼 ─────────────────────────
-           버튼을 border 컨테이너 안에 통합해 오른쪽 넘침 방지 */}
+      {/* ── 음원 선택 + 재생 버튼 ─────────────────────────── */}
       <div className="flex items-stretch bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-[#005FB8]/30 focus-within:border-[#005FB8] shadow-sm">
 
         {/* 음악 아이콘 */}
@@ -107,26 +204,18 @@ export default function AudioPicker({ audio, onChange }: Props) {
           <IconMusic />
         </div>
 
-        {/* 드롭다운 — flex-1 min-w-0 로 select 가 컨테이너를 밀지 않음 */}
-        <select
+        {/* 커스텀 드롭다운 — border/bg 없이 내부에 녹아듦 */}
+        <CustomSelect
           value={selectedValue}
-          onChange={(e) => handleSourceChange(e.target.value)}
-          className="flex-1 min-w-0 py-2.5 pl-1 pr-2 bg-transparent border-0 outline-none appearance-none text-sm font-medium text-gray-800 dark:text-gray-100 cursor-pointer"
-        >
-          {builtins.map((b) => (
-            <option key={b.id} value={b.id}>
-              {i18n.language === 'ko' ? b.labelKo : b.labelEn}
-            </option>
-          ))}
-          <option value={CUSTOM_ID}>
-            {isCustom && customFileName ? customFileName : t('audio.customFile')}
-          </option>
-        </select>
+          options={audioOptions}
+          onChange={handleSourceChange}
+          className="flex-1 min-w-0 !border-0 !rounded-none !bg-transparent !ring-0 !shadow-none"
+        />
 
         {/* 구분선 */}
         <div className="self-stretch w-px bg-gray-200 dark:bg-gray-600 shrink-0" />
 
-        {/* 재생/정지 버튼 — 컨테이너 안에 있어 절대로 오른쪽으로 벗어나지 않음 */}
+        {/* 재생/정지 버튼 */}
         <button
           type="button"
           onClick={togglePreview}
@@ -144,23 +233,16 @@ export default function AudioPicker({ audio, onChange }: Props) {
           <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {t('audio.repeat')}
           </label>
-          <select
-            value={audio.repeatCount}
-            onChange={(e) =>
+          <CustomSelect
+            value={String(audio.repeatCount)}
+            options={repeatOptions}
+            onChange={(v) =>
               onChange({
                 ...audio,
-                repeatCount:
-                  e.target.value === 'infinite' ? 'infinite' : parseInt(e.target.value, 10)
+                repeatCount: v === 'infinite' ? 'infinite' : parseInt(v, 10),
               })
             }
-            className="fluent-input cursor-pointer text-sm"
-          >
-            {REPEAT_OPTIONS.map((opt) => (
-              <option key={String(opt.value)} value={opt.value}>
-                {t(opt.label)}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div className="flex flex-col gap-1.5 flex-1 min-w-0">
@@ -192,15 +274,19 @@ export default function AudioPicker({ audio, onChange }: Props) {
             {t('audio.fadeInDesc')}
           </span>
         </div>
-        <label className="relative inline-flex items-center cursor-pointer shrink-0">
-          <input
-            type="checkbox"
-            checked={audio.fadeIn}
-            onChange={(e) => onChange({ ...audio, fadeIn: e.target.checked })}
-            className="sr-only peer"
+        <button
+          type="button"
+          role="switch"
+          aria-checked={audio.fadeIn}
+          onClick={() => onChange({ ...audio, fadeIn: !audio.fadeIn })}
+          className="w-12 h-7 rounded-full transition-colors duration-200 relative flex-shrink-0"
+          style={{ backgroundColor: audio.fadeIn ? '#0095FF' : '#4B5563' }}
+        >
+          <span
+            className="absolute top-[3px] w-[22px] h-[22px] bg-white rounded-full shadow-md transition-transform duration-200"
+            style={{ left: 3, transform: audio.fadeIn ? 'translateX(20px)' : 'translateX(0px)' }}
           />
-          <div className="w-11 h-6 bg-gray-300 dark:bg-gray-600 rounded-full peer peer-checked:bg-[#005FB8] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5" />
-        </label>
+        </button>
       </div>
 
     </div>

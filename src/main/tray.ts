@@ -5,8 +5,8 @@ import { getSettings, setSettings } from './store'
 let tray: Tray | null = null
 
 export function createTray(win: BrowserWindow): Tray {
-  const iconPath = join(__dirname, '../../resources/icon.png')
-  const icon = nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 })
+  const iconPath = join(__dirname, '../../resources/icon-16.png')
+  const icon = nativeImage.createFromPath(iconPath)
 
   tray = new Tray(icon)
   tray.setToolTip('MNC 알람')
@@ -69,10 +69,10 @@ export function updateTrayMenu(win: BrowserWindow): void {
   tray.setContextMenu(contextMenu)
 
   // DND 활성 시 아이콘 색상 변경 (플레이스홀더 — 실제 아이콘 교체 가능)
-  const iconName = settings.doNotDisturb ? 'icon-dnd.png' : 'icon.png'
+  const iconName = settings.doNotDisturb ? 'icon-dnd-16.png' : 'icon-16.png'
   const iconPath = join(__dirname, '../../resources', iconName)
   try {
-    tray.setImage(nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 }))
+    tray.setImage(nativeImage.createFromPath(iconPath))
   } catch {
     // 아이콘 파일 없으면 무시
   }

@@ -1,9 +1,20 @@
 import * as schedule from 'node-schedule'
 import { existsSync } from 'fs'
-import { BrowserWindow, Notification, powerMonitor } from 'electron'
+import { join } from 'path'
+import { app, BrowserWindow, Notification, powerMonitor } from 'electron'
+import { is } from '@electron-toolkit/utils'
 import dayjs from 'dayjs'
 import { Alarm, AlarmSchedule } from '@shared/types'
 import { getAlarms, getSettings, setAlarms } from './store'
+
+function resolveAudioPath(filePath: string): string {
+  if (filePath.startsWith('builtin://')) {
+    const filename = filePath.slice('builtin://'.length)
+    const wavDir = is.dev ? join(app.getAppPath(), 'wav') : join(process.resourcesPath, 'wav')
+    return join(wavDir, filename)
+  }
+  return filePath
+}
 
 const jobs = new Map<string, schedule.Job>()
 
@@ -48,8 +59,9 @@ function fireAlarm(alarm: Alarm, win: BrowserWindow | null): void {
     return
   }
 
-  // 오디오 파일 존재 확인
-  if (!existsSync(alarm.audio.filePath)) {
+  // 오디오 파일 존재 확인 (builtin:// 경로는 실제 경로로 변환 후 검사)
+  const audioPath = resolveAudioPath(alarm.audio.filePath)
+  if (!existsSync(audioPath)) {
     new Notification({
       title: '알람 오류',
       body: `"${alarm.name}" 오디오 파일을 찾을 수 없습니다.`
